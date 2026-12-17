@@ -2,11 +2,12 @@
 import { useRef } from "react";
 import { FINE_POINTER, gsap, MOTION_OK, useGSAP } from "@/lib/gsap";
 
-const NAME = "Rizing Metrics";
+/** The hero opens on the first half of the name. The page ends on the second. */
+const WORD = "METRICS";
 
 /**
- * The name across the full page width. Letters near the pointer grow, and the
- * gaps between the others close up to make room.
+ * The end of the name across the full page width, in the grey of the hero's
+ * wordmark. Letters near the pointer light up in orange.
  */
 export default function FooterName() {
   const ref = useRef<HTMLDivElement>(null);
@@ -17,24 +18,25 @@ export default function FooterName() {
       const mm = gsap.matchMedia();
       mm.add(MOTION_OK, () => {
         gsap.from(letters, {
-          yPercent: 110,
-          duration: 1.2,
+          yPercent: 100,
+          opacity: 0,
+          duration: 1.1,
           ease: "expo.out",
-          stagger: 0.035,
-          scrollTrigger: { trigger: ref.current, start: "top 96%", once: true },
+          stagger: 0.06,
+          scrollTrigger: { trigger: ref.current, start: "top 92%", once: true },
         });
       });
       mm.add(FINE_POINTER, () => {
-        const grow = (index: number) =>
+        const light = (index: number) =>
           letters.forEach((letter, i) => {
-            const near = index < 0 ? 0 : Math.max(0, 1 - Math.abs(i - index) / 3);
-            gsap.to(letter, { "--stretch": 0.75 + near * 0.6, duration: 0.7, ease: "power3.out", overwrite: "auto" });
+            const near = index < -0.5 ? 0 : Math.max(0, 1 - Math.abs(i - index) / 1.6);
+            letter.style.setProperty("--lit", near.toFixed(2));
           });
         const onMove = (event: PointerEvent) => {
           const box = ref.current!.getBoundingClientRect();
-          grow(((event.clientX - box.left) / box.width) * letters.length - 0.5);
+          light(((event.clientX - box.left) / box.width) * letters.length - 0.5);
         };
-        const onLeave = () => grow(-1);
+        const onLeave = () => light(-1);
         const name = ref.current!;
         name.addEventListener("pointermove", onMove);
         name.addEventListener("pointerleave", onLeave);
@@ -49,10 +51,8 @@ export default function FooterName() {
 
   return (
     <div ref={ref} className="footer-name wrap" aria-hidden="true">
-      {[...NAME].map((letter, i) => (
-        <span key={i} className="footer-letter">
-          {letter === " " ? " " : letter}
-        </span>
+      {[...WORD].map((letter, i) => (
+        <span key={i} className="footer-letter">{letter}</span>
       ))}
     </div>
   );

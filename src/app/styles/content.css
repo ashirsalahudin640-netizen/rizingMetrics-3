@@ -514,7 +514,7 @@
   background: var(--color-mist);
 }
 
-/* Questions */
+/* Questions: the asked side on the left, the list on the right. The open answer turns dark. */
 .faq {
   interpolate-size: allow-keywords;
 }
@@ -524,26 +524,33 @@
   gap: 48px clamp(32px, 6vw, 96px);
   align-items: start;
 }
-.faq .headline {
+.faq-side {
   position: sticky;
   top: 110px;
+  display: grid;
+  gap: 18px;
+  justify-items: start;
+}
+.faq-side p {
+  max-width: 26ch;
+  font-size: var(--size-lead);
+  line-height: 1.4;
+  color: var(--color-ink-soft);
+}
+.faq-list {
+  display: grid;
+  gap: 8px;
 }
 .faq details {
-  position: relative;
-  border-bottom: 2px solid var(--color-mist);
+  border-radius: var(--radius);
+  background: var(--color-paper);
+  transition:
+    background-color 360ms ease,
+    color 360ms ease;
 }
-.faq details::after {
-  content: "";
-  position: absolute;
-  inset: auto 0 -2px;
-  height: 2px;
-  background: var(--color-orange);
-  transform: scaleX(0);
-  transform-origin: 0 50%;
-  transition: transform 700ms var(--ease-in-out);
-}
-.faq details[open]::after {
-  transform: none;
+.faq details[open] {
+  background: var(--color-night);
+  color: var(--color-white);
 }
 .faq details::details-content {
   height: 0;
@@ -560,31 +567,58 @@
   align-items: center;
   justify-content: space-between;
   gap: 24px;
-  min-height: 84px;
-  padding-block: 20px;
+  min-height: 80px;
+  padding: 18px clamp(20px, 2.4vw, 32px);
+  border-radius: var(--radius);
   cursor: pointer;
   list-style: none;
 }
 .faq summary::-webkit-details-marker {
   display: none;
 }
+.faq summary:focus-visible {
+  outline-offset: 2px;
+}
+.faq details[open] summary:focus-visible {
+  outline-color: var(--color-orange);
+}
+.faq-question {
+  font-size: clamp(1.2rem, 1.75vw, 1.6rem);
+  font-weight: 700;
+  font-stretch: 108%;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  transition: transform 360ms var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .faq details:not([open]):hover {
+    background: var(--color-mist);
+  }
+  .faq details:not([open]):hover .faq-question {
+    transform: translateX(6px);
+  }
+}
+/* A plus in a round orange button that turns into a minus */
 .faq i {
   position: relative;
   flex: none;
-  width: 24px;
-  height: 24px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--color-orange);
   transition: transform 420ms var(--ease-out);
 }
 .faq i::before,
 .faq i::after {
   content: "";
   position: absolute;
-  left: 0;
-  top: 11px;
-  width: 24px;
-  height: 3px;
+  left: 13px;
+  top: 21px;
+  width: 18px;
+  height: 2.5px;
   border-radius: 3px;
-  background: var(--color-orange);
+  background: var(--color-ink-deep);
   transition: transform 420ms var(--ease-out);
 }
 .faq i::after {
@@ -597,9 +631,11 @@
   transform: rotate(0deg);
 }
 .faq-answer {
-  padding-bottom: 30px;
-  max-width: 66ch;
+  max-width: 62ch;
+  padding: 0 clamp(20px, 2.4vw, 32px) 30px;
   font-size: 1.125rem;
+  line-height: 1.55;
+  color: rgb(253 254 254 / 0.86);
 }
 
 @media (max-width: 960px) {
@@ -634,7 +670,7 @@
   .rail {
     display: none;
   }
-  .faq .headline {
+  .faq-side {
     position: static;
   }
   .route-line {

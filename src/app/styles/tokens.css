@@ -16,6 +16,10 @@
   --color-line: #b9cacd;
   --color-field: #6b8088;
   --color-error: #a32400;
+  /* The same warning, readable on the dark of the hero and the end of the page */
+  --color-error-night: #ff9c78;
+  --color-night: #04141b;
+  --color-haze: #757b7d;
 
   --font: var(--face), "Segoe UI", sans-serif;
   --font-mono: var(--face-mono), ui-monospace, monospace;

@@ -170,7 +170,6 @@ main {
 .headline-line {
   white-space: nowrap;
 }
-.footer-letter,
 .process-title,
 .feature-title {
   /* Snapped to steps, so letters share rendered shapes instead of each making its own per frame. */

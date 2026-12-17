@@ -157,16 +157,18 @@
   padding-inline: 12px;
   margin-left: auto;
 }
-.nav-links a {
+.nav-links > a,
+.svc-trigger {
   position: relative;
   display: flex;
   align-items: center;
   padding-inline: 14px;
   font-weight: 600;
   font-size: 1rem;
+  white-space: nowrap;
   text-decoration: none;
 }
-.nav-links a::after {
+.nav-links > a::after {
   content: "";
   position: absolute;
   inset: auto 14px 13px;
@@ -177,7 +179,7 @@
   transition: transform 380ms var(--ease-out);
 }
 @media (hover: hover) {
-  .nav-links a:hover::after {
+  .nav-links > a:hover::after {
     transform: none;
     transform-origin: 0 50%;
   }
@@ -249,7 +251,7 @@
 .nav-sheet .btn {
   margin-top: 16px;
 }
-@media (max-width: 960px) {
+@media (max-width: 1099px) {
   .nav-links,
   .nav-cta {
     display: none;
@@ -257,4 +259,349 @@
   .nav-toggle {
     display: flex;
   }
+}
+
+/*
+ * Services in the menu: a dark glass panel like the hero. A highlight glides to the
+ * service you point at, its icon draws itself, and its photo fills the frame on the right.
+ */
+.svc {
+  position: relative;
+  display: flex;
+}
+.svc-trigger {
+  gap: 6px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.svc-trigger svg {
+  width: 12px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 260ms var(--ease-out);
+}
+.svc-trigger[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+.svc-trigger:focus-visible {
+  outline-offset: -6px;
+  border-radius: 999px;
+}
+/* Centred under the menu, whatever the width of the page */
+.svc-place {
+  position: fixed;
+  inset: 84px 0 auto;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+.svc-panel {
+  --line: rgb(253 254 254 / 0.12);
+  position: relative;
+  pointer-events: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 248px;
+  grid-template-rows: auto auto;
+  gap: 18px;
+  width: min(1040px, calc(100vw - 2 * var(--gutter)));
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 30px;
+  background:
+    radial-gradient(60% 70% at 100% 100%, rgb(190 62 4 / 0.22), transparent 70%),
+    radial-gradient(50% 60% at 10% 0%, rgb(3 74 98 / 0.5), transparent 75%),
+    rgb(4 20 27 / 0.985);
+  box-shadow:
+    inset 0 1px 0 rgb(253 254 254 / 0.08),
+    0 30px 70px -24px rgb(1 15 20 / 0.7);
+  color: var(--color-white);
+  font-family: var(--font);
+}
+/* A strip of air between the button and the panel keeps the pointer on the menu */
+.svc-panel::before {
+  content: "";
+  position: absolute;
+  inset: -16px 0 100%;
+}
+.svc-panel {
+  grid-template-columns: minmax(0, 9fr) minmax(0, 14fr);
+  gap: 0;
+  padding: 10px;
+}
+.svc-group {
+  display: flex;
+  flex-direction: column;
+  padding: 14px 8px 8px;
+}
+.svc-group + .svc-group {
+  border-left: 1px solid var(--line);
+  padding-left: 14px;
+}
+.svc-group + .svc-group ul {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 6px;
+}
+.svc-group-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 12px 10px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: rgb(253 254 254 / 0.6);
+}
+.svc-group-title span {
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: rgb(253 94 2 / 0.16);
+  color: var(--color-orange);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+}
+.svc-group ul {
+  display: grid;
+  flex: 1;
+  align-content: start;
+}
+.svc-item {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 42px;
+  padding: 8px 12px;
+  border-radius: 14px;
+  text-decoration: none;
+  color: rgb(253 254 254 / 0.9);
+  transition: color 200ms ease;
+}
+.svc-item:focus-visible {
+  outline: 2px solid var(--color-orange);
+  outline-offset: -2px;
+  border-radius: 14px;
+}
+.svc-item:active {
+  transform: scale(0.985);
+}
+.svc-glide {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: linear-gradient(100deg, rgb(253 94 2 / 0.22), rgb(253 94 2 / 0.05) 80%);
+  box-shadow: inset 0 0 0 1px rgb(253 94 2 / 0.38);
+}
+.svc-number {
+  flex: none;
+  width: 1.6em;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: rgb(253 254 254 / 0.42);
+  transition: color 200ms ease;
+}
+.svc-name {
+  flex: 1;
+  font-size: 0.98rem;
+  font-weight: 640;
+  line-height: 1.25;
+}
+.svc-arrow {
+  flex: none;
+  width: 14px;
+  fill: none;
+  stroke: var(--color-orange);
+  stroke-width: 2;
+  opacity: 0;
+  transform: translate(-6px, 6px);
+  transition:
+    opacity 180ms ease,
+    transform 260ms var(--ease-out);
+}
+.svc-item:is(:hover, :focus-visible) {
+  color: var(--color-white);
+}
+.svc-item:is(:hover, :focus-visible) .svc-number {
+  color: var(--color-orange);
+}
+.svc-item:is(:hover, :focus-visible) .svc-arrow {
+  opacity: 1;
+  transform: none;
+}
+
+/* The way to each full list, along the foot of its group */
+.svc-all {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 12px;
+  padding: 14px 12px;
+  border-top: 1px solid var(--line);
+  font-size: 0.92rem;
+  font-weight: 700;
+  text-decoration: none;
+  color: var(--color-white);
+}
+.svc-all svg {
+  width: 15px;
+  fill: none;
+  stroke: var(--color-orange);
+  stroke-width: 2;
+  transition: transform 260ms var(--ease-out);
+}
+.svc-all:focus-visible {
+  outline: 2px solid var(--color-orange);
+  outline-offset: -2px;
+  border-radius: 14px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .svc-all:hover svg {
+    transform: translate(3px, -3px);
+  }
+}
+
+/* In the phone menu, the services fold out under their own heading */
+.sheet-services summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 10px;
+  font-weight: 740;
+  font-stretch: 112%;
+  font-size: 2rem;
+  letter-spacing: -0.035em;
+  line-height: 1.15;
+  cursor: pointer;
+  list-style: none;
+}
+.sheet-services summary::-webkit-details-marker {
+  display: none;
+}
+.sheet-services i {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--color-orange);
+  transition: transform 300ms var(--ease-out);
+}
+.sheet-services i::before,
+.sheet-services i::after {
+  content: "";
+  position: absolute;
+  left: 12px;
+  top: 19px;
+  width: 16px;
+  height: 2.5px;
+  border-radius: 2px;
+  background: var(--color-ink-deep);
+}
+.sheet-services i::after {
+  transform: rotate(90deg);
+  transition: transform 300ms var(--ease-out);
+}
+.sheet-services[open] i {
+  transform: rotate(180deg);
+}
+.sheet-services[open] i::after {
+  transform: none;
+}
+.sheet-group {
+  padding: 6px 0 12px;
+}
+.sheet-group p {
+  padding-bottom: 6px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: rgb(253 254 254 / 0.6);
+}
+.sheet-group ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr));
+  gap: 6px;
+}
+.nav-sheet .sheet-group a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: 12px;
+  background: rgb(253 254 254 / 0.06);
+  font-size: 1rem;
+  font-weight: 600;
+  font-stretch: 100%;
+  letter-spacing: 0;
+}
+.nav-sheet .sheet-group li:last-child a {
+  background: none;
+  text-decoration: underline;
+  text-decoration-color: var(--color-orange);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
+}
+
+/* The menu is always light on dark. Away from the dark opening it rides a dark glass bar. */
+.nav-row {
+  transition: padding 320ms var(--ease-out);
+}
+/* The bar is drawn behind the row, so its blur does not trap the dropdown inside it */
+.nav-row {
+  position: relative;
+  isolation: isolate;
+}
+.nav-row::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 999px;
+  opacity: 0;
+  background: rgb(4 20 27 / 0.86);
+  box-shadow:
+    inset 0 0 0 1px rgb(253 254 254 / 0.1),
+    0 18px 40px -20px rgb(1 15 20 / 0.6);
+  backdrop-filter: blur(14px);
+  transition: opacity 320ms ease;
+  pointer-events: none;
+}
+.nav[data-bar="true"] .nav-row::before {
+  opacity: 1;
+}
+.nav[data-bar="true"] .nav-row {
+  padding: 6px 8px 6px 20px;
+}
+/* Below the wide layout the bar keeps the page margins, so it never touches the screen edges */
+@media (max-width: 1099px) {
+  .nav[data-bar="true"] .nav-row {
+    width: calc(100% - 2 * var(--gutter));
+  }
+}
+.nav[data-bar="true"] .nav-links {
+  height: 48px;
+}
+@media (min-width: 1100px) {
+  .nav[data-night="true"][data-bar="true"] .nav-row {
+    width: min(91.6%, calc(var(--page) + 2 * var(--gutter)));
+    padding: 6px 20px;
+  }
+}
+.nav-sheet {
+  background: var(--color-night);
+  color: var(--color-white);
+}
+.nav-toggle {
+  box-shadow: inset 0 0 0 1px rgb(253 254 254 / 0.18);
+}
+/* Long enough to scroll on short phones */
+.nav-sheet {
+  max-height: 100svh;
+  overflow-y: auto;
 }
