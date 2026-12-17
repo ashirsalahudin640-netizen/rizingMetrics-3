@@ -253,11 +253,12 @@
   margin-inline: auto;
   color: var(--color-white);
 }
-.nav[data-night="true"] .nav-links a {
+.nav[data-night="true"] :is(.nav-links > a, .svc-trigger) {
   font-weight: 400;
 }
 .nav[data-night="true"] .nav-cta {
   min-width: 190px;
+  margin-right: clamp(12px, 2vw, 32px);
   justify-content: flex-start;
   padding: 0 0 2px;
   border-radius: 0;

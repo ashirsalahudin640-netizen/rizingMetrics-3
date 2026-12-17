@@ -340,12 +340,14 @@
   }
 }
 
-/* Process: the track slides sideways while one line draws across it */
+/* Process: on the dark stage of the hero, the track slides sideways while one line of neon draws across it */
 .process {
   content-visibility: auto;
   --panel: clamp(34vw, 92vh, 58vw);
+  --haze: #757b7d;
   height: calc(100vh + (var(--panels) * var(--panel) - 100vw) * 1.6);
   margin-top: var(--section);
+  color: var(--color-white);
 }
 .process-stage {
   position: sticky;
@@ -356,15 +358,24 @@
   flex-direction: column;
   padding-top: 108px;
   overflow: clip;
+  background:
+    radial-gradient(60% 40% at 50% 108%, rgb(190 62 4 / 0.38), transparent 75%),
+    radial-gradient(46% 52% at 22% 30%, rgb(3 74 98 / 0.55), transparent 76%),
+    #04141b;
+}
+.process .title-lg {
+  max-width: none;
 }
 .process-track {
   position: relative;
   flex: 1;
   width: calc(var(--panels) * var(--panel));
-  margin-top: clamp(20px, 4vh, 44px);
+  margin-top: clamp(16px, 3vh, 36px);
   will-change: transform;
 }
 .process-track ol {
+  position: relative;
+  z-index: 1;
   display: grid;
   grid-template-columns: repeat(var(--panels), var(--panel));
 }
@@ -375,11 +386,22 @@
 .process-step + .process-step {
   padding-left: 24px;
 }
+/* The step numbers wear the grey of the name in the hero, and light up as the line reaches them */
+.process-number {
+  display: block;
+  margin-bottom: clamp(4px, 1vh, 12px);
+  font-family: var(--font-tech);
+  font-size: clamp(3.6rem, 11vh, 7.6rem);
+  font-weight: 500;
+  line-height: 0.8;
+  color: var(--haze);
+}
 .process-step p {
-  max-width: 38ch;
-  margin-top: 10px;
-  font-size: var(--size-lead);
-  line-height: 1.42;
+  max-width: 34ch;
+  margin-top: 12px;
+  font-size: clamp(1.1rem, 1.35vw, 1.3rem);
+  line-height: 1.45;
+  color: rgb(253 254 254 / 0.82);
 }
 .process-title {
   font-size: clamp(2.2rem, 4.4vw, 4.4rem);
@@ -392,27 +414,50 @@
   left: 0;
   bottom: 3vh;
   width: 100%;
+  height: clamp(200px, 40vh, 420px);
   overflow: visible;
 }
-.process-stroke {
+.process-path {
+  vector-effect: non-scaling-stroke;
   fill: none;
-  stroke: var(--color-orange);
-  stroke-width: 11;
   stroke-linecap: round;
   stroke-linejoin: round;
   stroke-dasharray: 1;
 }
-.process-tip {
-  fill: var(--color-ink);
-}
-.process-halo {
-  fill: var(--color-ink);
+.process-haze {
+  stroke: var(--color-orange);
+  stroke-width: 30;
   opacity: 0.16;
 }
+.process-stroke {
+  stroke: var(--color-orange);
+  stroke-width: 11;
+}
+.process-core {
+  stroke: #fff1e6;
+  stroke-width: 3.5;
+}
+.process-spark {
+  fill: #fff1e6;
+}
+.process-halo {
+  fill: var(--color-orange);
+  opacity: 0.35;
+}
 @media (prefers-reduced-motion: no-preference) {
+  .process-number {
+    transition: color 600ms ease, text-shadow 600ms ease;
+  }
+  .process-step[data-active="true"] .process-number {
+    color: var(--color-orange);
+    text-shadow: 0 0 28px rgb(253 94 2 / 0.45);
+  }
   .process-title {
-    --stretch: 0.1;
-    transition: --stretch 700ms var(--ease-out);
+    --stretch: 0.55;
+    opacity: 0.4;
+    transition:
+      --stretch 700ms var(--ease-out),
+      opacity 500ms ease;
   }
   .process-step p {
     opacity: 0;
@@ -423,6 +468,7 @@
   }
   .process-step[data-active="true"] .process-title {
     --stretch: 1.15;
+    opacity: 1;
   }
   .process-step[data-active="true"] p {
     opacity: 1;
@@ -436,8 +482,8 @@
 }
 @keyframes halo {
   to {
-    transform: scale(1.7);
-    opacity: 0.06;
+    transform: scale(1.6);
+    opacity: 0.1;
   }
 }
 @media (max-width: 960px) {
@@ -445,16 +491,8 @@
     --panel: 92vw;
   }
   .process-line {
-    bottom: 20vh;
-  }
-  .process-stroke {
-    stroke-width: 17;
-  }
-  .process-tip circle {
-    r: 22;
-  }
-  .process-tip .process-halo {
-    r: 46;
+    bottom: 8vh;
+    height: 34vh;
   }
 }
 

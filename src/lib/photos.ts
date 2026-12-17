@@ -1,4 +1,5 @@
 import type { IconName } from "./line-icons";
+import type { Service } from "./services-data";
 
 export type Photo = { src: string; alt: string; icon: IconName };
 
@@ -23,3 +24,22 @@ export const servicePhotos: Record<string, ServicePhoto> = {
   "website-seo-audit": { src: "/images/seo-audit.jpg", alt: "Inspector checking a house against a clipboard", icon: "checklist", frame: "45%", face: [0.49, 0.22] },
   "seo-content-services": { src: "/images/seo-content.jpg", alt: "Hands planning content with notes on a laptop", icon: "pencil", frame: "70%", face: [0.6, 0.42] },
 };
+
+const itIcons: Record<string, IconName> = {
+  "api-development": "link",
+  "wordpress-development": "pencil",
+  "custom-web-application-development": "checklist",
+  "cloud-application-development": "climb",
+  "full-stack-development": "wrench",
+  "nodejs-development": "wrench",
+  "react-development": "spark",
+  "database-development": "checklist",
+  "nextjs-development": "search",
+  "ai-integration": "spark",
+  "ecommerce-development": "storefront",
+  "shopify-development": "storefront",
+  "aws-development": "climb",
+};
+
+/** The picture an IT service page opens with. */
+export const itPhoto = (service: Service): Photo => ({ src: service.image, alt: service.titlePlain, icon: itIcons[service.slug] ?? "wrench" });

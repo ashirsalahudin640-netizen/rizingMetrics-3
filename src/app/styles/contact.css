@@ -1,32 +1,100 @@
+/*
+ * How every page ends: back in the dark of the hero. The call to book, the form as a
+ * dark glass panel, then the second half of the name across the page.
+ */
+.finale {
+  --line: rgb(253 254 254 / 0.16);
+  position: relative;
+  overflow: clip;
+  margin-top: var(--section);
+  border-radius: clamp(28px, 4vw, 56px) clamp(28px, 4vw, 56px) 0 0;
+  background:
+    radial-gradient(70% 46% at 50% 112%, rgb(190 62 4 / 0.55), transparent 74%),
+    radial-gradient(44% 50% at 18% 22%, rgb(3 74 98 / 0.6), transparent 76%),
+    var(--color-night);
+  color: var(--color-white);
+}
+.finale :focus-visible {
+  outline-color: var(--color-white);
+}
 .contact {
   display: grid;
   grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
   gap: clamp(40px, 5vw, 80px);
   align-items: start;
-  padding-block: var(--section);
+  padding-block: var(--section) clamp(56px, 7vw, 112px);
 }
 .contact-copy {
   display: grid;
   gap: 24px;
+  align-content: start;
 }
 .contact-copy .title-lg {
   font-size: var(--size-xl);
   max-width: 8em;
 }
+.contact-copy .lead {
+  color: rgb(253 254 254 / 0.82);
+}
+/* Three ways to reach us, each a full-width row with its own drawn icon */
 .contact-lines {
   display: grid;
-  gap: 12px;
-  justify-items: start;
-  font-size: var(--size-lead);
+  margin-top: 8px;
+  border-top: 1px solid var(--line);
+  max-width: 34rem;
+}
+.contact-lines li {
+  border-bottom: 1px solid var(--line);
+}
+.contact-lines a {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding-block: 16px;
+  font-size: clamp(1.15rem, 1.6vw, 1.45rem);
+  font-weight: 640;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.contact-lines .line-icon {
+  flex: none;
+  width: 52px;
+  height: 52px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--color-orange);
+  stroke-width: 3;
+  transition:
+    background-color 240ms ease,
+    color 240ms ease,
+    border-color 240ms ease;
+}
+.contact-lines small {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: rgb(253 254 254 / 0.6);
+}
+.contact-lines a:active .line-icon {
+  transform: scale(0.95);
+}
+@media (hover: hover) and (pointer: fine) {
+  .contact-lines a:hover .line-icon {
+    background: var(--color-orange);
+    border-color: var(--color-orange);
+    color: var(--color-ink-deep);
+  }
 }
 
 .form {
   display: grid;
   gap: 22px;
   padding: clamp(24px, 3vw, 44px);
-  background: var(--color-white);
+  border: 1px solid var(--line);
   border-radius: var(--radius);
-  box-shadow: var(--shadow);
+  background: rgb(253 254 254 / 0.04);
+  box-shadow: inset 0 1px 0 rgb(253 254 254 / 0.08);
 }
 .form-row {
   display: grid;
@@ -41,9 +109,10 @@
   width: 100%;
   min-height: 54px;
   padding: 12px 16px;
-  border: 2px solid var(--color-field);
+  border: 1.5px solid rgb(253 254 254 / 0.32);
   border-radius: var(--radius-small);
-  background: linear-gradient(var(--color-orange), var(--color-orange)) 0 100% / 0% 4px no-repeat var(--color-paper);
+  background: linear-gradient(var(--color-orange), var(--color-orange)) 0 100% / 0% 4px no-repeat rgb(1 31 40 / 0.6);
+  color: var(--color-white);
   transition:
     border-color 160ms ease,
     background-size 520ms var(--ease-out);
@@ -52,19 +121,19 @@
 @media (hover: hover) {
   .form-row input:hover,
   .form-row textarea:hover {
-    border-color: var(--color-ink);
+    border-color: rgb(253 254 254 / 0.6);
   }
 }
 .form-row input:focus-visible,
 .form-row textarea:focus-visible {
-  outline: 2px solid var(--color-ink);
+  outline: 2px solid var(--color-orange);
   outline-offset: 0;
-  border-color: var(--color-ink);
+  border-color: var(--color-orange);
   border-radius: var(--radius-small);
   background-size: 100% 4px;
 }
 .form-row [aria-invalid="true"] {
-  border-color: var(--color-error);
+  border-color: var(--color-error-night);
 }
 .form-plan {
   display: flex;
@@ -72,7 +141,7 @@
   justify-content: space-between;
   gap: 16px;
   padding: 4px 4px 4px 16px;
-  background: var(--color-mist);
+  background: rgb(253 254 254 / 0.08);
   border-radius: var(--radius-small);
   font-weight: 600;
 }
@@ -90,31 +159,59 @@
   transform: scale(0.97);
 }
 .form-error {
-  color: var(--color-error);
+  color: var(--color-error-night);
   font-size: 0.95rem;
   font-weight: 600;
 }
 
+.form .small {
+  color: rgb(253 254 254 / 0.66);
+}
+.form .btn::before {
+  background: var(--color-white);
+}
+@media (hover: hover) and (pointer: fine) {
+  .form .btn:not(:disabled):hover {
+    color: var(--color-ink-deep);
+  }
+}
+
+/* The second half of the name, as the hero shows the first */
 .foot {
-  padding-top: 40px;
+  padding-top: clamp(16px, 3vw, 40px);
 }
 .footer-name {
+  --haze: var(--color-haze);
   display: flex;
   justify-content: space-between;
   overflow: clip;
-  font-size: min(12.2vw, 11.2rem);
-  line-height: 1.24;
-  letter-spacing: -0.05em;
+  font-family: var(--font-tech);
+  font-size: min(14.6vw, 13.6rem);
+  font-weight: 500;
+  line-height: 1;
+  color: var(--haze);
 }
 .footer-letter {
-  --stretch: 0.75;
+  --lit: 0;
+  display: block;
+  color: color-mix(in oklab, var(--haze), var(--color-orange) calc(var(--lit) * 100%));
+  text-shadow: 0 0 calc(var(--lit) * 40px) rgb(253 94 2 / calc(var(--lit) * 0.6));
+  transition:
+    color 360ms ease,
+    text-shadow 360ms ease;
 }
 .foot-row {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 20px 48px;
-  padding-block: 20px 28px;
+  margin-top: clamp(16px, 2vw, 28px);
+  padding-block: 24px 32px;
+  border-top: 1px solid var(--line);
+  color: rgb(253 254 254 / 0.72);
+}
+.foot-row strong {
+  color: var(--color-white);
 }
 .foot-row nav {
   display: flex;
@@ -125,6 +222,7 @@
 .foot-row nav a {
   padding-block: 12px;
   font-weight: 600;
+  color: var(--color-white);
   text-decoration: none;
 }
 @media (hover: hover) {
@@ -138,7 +236,7 @@
 
 @media (max-width: 700px) {
   .footer-name {
-    font-size: 11.4vw;
+    font-size: 15vw;
   }
 }
 @media (max-width: 960px) {
