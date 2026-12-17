@@ -1,0 +1,259 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+}
+html,
+body {
+  overflow-x: clip;
+}
+html {
+  background: var(--color-paper);
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  font-family: var(--font);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+}
+ul,
+ol {
+  list-style: none;
+  padding: 0;
+}
+a {
+  color: inherit;
+}
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+::selection {
+  background: var(--color-orange);
+  color: var(--color-ink-deep);
+}
+:focus-visible {
+  outline: 3px solid var(--color-ink);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+.plan-ink :focus-visible {
+  outline-color: var(--color-white);
+}
+
+main {
+  position: relative;
+  z-index: 1;
+}
+.wrap {
+  width: 100%;
+  max-width: calc(var(--page) + var(--gutter) * 2);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.skip {
+  position: fixed;
+  left: 16px;
+  top: 16px;
+  z-index: 40;
+  padding: 12px 16px;
+  background: var(--color-ink);
+  color: var(--color-white);
+  border-radius: var(--radius-small);
+  transform: translateY(-200%);
+}
+.skip:focus {
+  transform: none;
+}
+
+.ambient {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: clip;
+  pointer-events: none;
+}
+.ambient span {
+  position: absolute;
+  width: 90vmax;
+  height: 90vmax;
+  border-radius: 50%;
+}
+.ambient-cool {
+  left: -30vmax;
+  top: -25vmax;
+  background: radial-gradient(closest-side, rgb(166 205 213 / 0.6), transparent);
+}
+.ambient-warm {
+  right: -38vmax;
+  bottom: -42vmax;
+  background: radial-gradient(closest-side, rgb(255 160 110 / 0.34), transparent);
+}
+.ambient-light {
+  left: 10vmax;
+  top: -20vmax;
+  background: radial-gradient(closest-side, rgb(255 255 255 / 0.95), transparent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ambient-cool {
+    animation: drift-cool 26s ease-in-out infinite alternate;
+  }
+  .ambient-warm {
+    animation: drift-warm 32s ease-in-out infinite alternate;
+  }
+  .ambient-light {
+    animation: drift-light 21s ease-in-out infinite alternate;
+  }
+}
+@keyframes drift-cool {
+  to {
+    transform: translate(16vmax, 10vmax) scale(1.1);
+  }
+}
+@keyframes drift-warm {
+  to {
+    transform: translate(-12vmax, -9vmax) scale(1.08);
+  }
+}
+@keyframes drift-light {
+  to {
+    transform: translate(16vmax, 30vmax);
+  }
+}
+
+/* A solid sheet over the ambient light, for long reading */
+.surface {
+  background: var(--color-white);
+  border-radius: clamp(28px, 4vw, 56px);
+  padding-block: var(--section);
+}
+.surface + .surface {
+  border-radius: 0 0 clamp(28px, 4vw, 56px) clamp(28px, 4vw, 56px);
+  padding-top: 0;
+}
+.surface:has(+ .surface) {
+  border-radius: clamp(28px, 4vw, 56px) clamp(28px, 4vw, 56px) 0 0;
+}
+.section-head {
+  display: grid;
+  gap: 24px;
+  margin-bottom: clamp(40px, 5vw, 72px);
+}
+.section-head > p {
+  max-width: 62ch;
+  font-size: 1.125rem;
+}
+
+/* Headlines: width and weight are the expressive axes */
+.headline,
+.title-md,
+.title-sm {
+  font-weight: 740;
+  font-stretch: 112%;
+  letter-spacing: -0.035em;
+  overflow-wrap: break-word;
+  min-width: 0;
+  text-wrap: balance;
+}
+.headline-line {
+  white-space: nowrap;
+}
+.footer-letter,
+.process-title,
+.feature-title {
+  /* Snapped to steps, so letters share rendered shapes instead of each making its own per frame. */
+  --step: round(var(--stretch), 0.05);
+  font-stretch: calc(75% + var(--step) * 37%);
+  font-weight: calc(220 + var(--step) * 520);
+}
+.headline-char {
+  transform-origin: 0 80%;
+}
+.title-page {
+  font-size: clamp(2.2rem, 4.5vw, 4.6rem);
+  line-height: 1.02;
+}
+.title-xl {
+  font-size: var(--size-xl);
+  line-height: 1;
+}
+.title-lg {
+  font-size: var(--size-lg);
+  line-height: 1.04;
+  max-width: 15em;
+}
+.title-md {
+  font-size: var(--size-md);
+  line-height: 1.12;
+}
+.title-sm {
+  font-size: var(--size-sm);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+.lead {
+  font-size: var(--size-lead);
+  line-height: 1.45;
+  max-width: 36ch;
+  text-wrap: pretty;
+}
+.small {
+  font-size: 0.95rem;
+}
+
+/* Held back until its letters are split. The animation is the no-script fallback. */
+@media (prefers-reduced-motion: no-preference) {
+  .headline[data-split] .headline-char {
+    opacity: 0;
+  }
+  .headline[data-shown] .headline-char {
+    opacity: 1;
+    animation: letter-unfold 0.85s var(--ease-out) calc(var(--char) * 18ms) backwards;
+  }
+  .headline[data-settled] .headline-char {
+    animation: none;
+    opacity: 1;
+  }
+  .headline-entrance:not([data-split]) {
+    visibility: hidden;
+    animation: show 0s 3s forwards;
+  }
+  .hero-follow {
+    animation: settle 0.9s var(--ease-out) var(--entrance) backwards;
+  }
+  .hero-follow + .hero-follow {
+    animation-delay: calc(var(--entrance) + 0.1s);
+  }
+}
+@keyframes letter-unfold {
+  from {
+    opacity: 0;
+    transform: translateY(36%) scaleX(0.45);
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes show {
+  to {
+    visibility: visible;
+  }
+}
+@keyframes settle {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+}

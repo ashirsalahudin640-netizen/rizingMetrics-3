@@ -1,0 +1,47 @@
+/* How wide and heavy a letter is: 0 is thin and narrow, 1 is the normal headline. */
+@property --stretch {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1;
+}
+
+:root {
+  --color-paper: #f4f7f7;
+  --color-white: #fdfefe;
+  --color-mist: #dde8ea;
+  --color-ink: #023341;
+  --color-ink-deep: #011f28;
+  --color-ink-soft: #47666f;
+  --color-orange: #fd5e02;
+  --color-line: #b9cacd;
+  --color-field: #6b8088;
+  --color-error: #a32400;
+
+  --font: var(--face), "Segoe UI", sans-serif;
+  --font-mono: var(--face-mono), ui-monospace, monospace;
+  --font-tech: var(--face-tech), var(--font);
+
+  --size-xl: clamp(2.5rem, 5.4vw, 5.6rem);
+  --size-lg: clamp(2.15rem, 4.3vw, 4.4rem);
+  --size-md: clamp(1.6rem, 2.5vw, 2.5rem);
+  --size-sm: clamp(1.2rem, 1.5vw, 1.45rem);
+  --size-lead: clamp(1.1rem, 1.35vw, 1.35rem);
+
+  --page: 1360px;
+  --gutter: clamp(20px, 4vw, 56px);
+  --section: clamp(88px, 11vw, 168px);
+  --radius: 28px;
+  --radius-small: 14px;
+  --shadow: 0 30px 60px -28px rgb(2 51 65 / 0.28);
+
+  --ease-out: cubic-bezier(0.19, 1, 0.22, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-spring: cubic-bezier(0.3, 1.5, 0.5, 1);
+
+  /* When page entrances begin. Later on the first visit, behind the intro. */
+  --entrance: 1.75s;
+}
+
+.intro-seen {
+  --entrance: 0.5s;
+}

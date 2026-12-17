@@ -1,0 +1,339 @@
+/*
+ * Hero: a chrome figure stands in front of the name, in the dark, lit by its
+ * own visor. Layers from back to front: glow, stars, name, figure, words.
+ */
+.figure-hero {
+  --night: #04141b;
+  --haze: #757b7d;
+  position: relative;
+  height: 260vh;
+  color: var(--color-white);
+}
+.figure-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  min-height: 540px;
+  overflow: clip;
+  background: var(--night);
+  font-family: var(--font-tech);
+}
+.figure-glow {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(66% 36% at 50% 103%, rgb(190 62 4 / 0.5), transparent 78%),
+    radial-gradient(34% 40% at 50% 34%, rgb(3 74 98 / 0.75), transparent 76%),
+    #04141b;
+}
+
+.figure-stars {
+  position: absolute;
+  inset: 0;
+}
+.figure-stars svg {
+  position: absolute;
+  fill: var(--haze);
+  translate: -50% -50%;
+}
+
+/* The name spans the page, and the figure covers its middle */
+.figure-wordmark {
+  position: absolute;
+  inset: 14.6% 4.2% auto;
+  display: flex;
+  justify-content: space-between;
+  font-size: min(16.3vw, 37svh);
+  font-weight: 500;
+  line-height: 0.76;
+  color: var(--haze);
+}
+.figure-letter,
+.figure-letter > span {
+  display: block;
+}
+
+.figure-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 700ms ease;
+}
+[data-figure="ready"] .figure-canvas {
+  opacity: 1;
+}
+
+/* A still of the figure, for browsers that cannot draw it */
+.figure-still {
+  position: absolute;
+  inset: 10% 0 0;
+  display: none;
+  background: url("/models/figure-still.webp") 50% 100% / contain no-repeat;
+}
+[data-figure="missing"] .figure-still {
+  display: block;
+}
+@media (scripting: none) {
+  .figure-still {
+    display: block;
+  }
+}
+
+.figure-aside {
+  position: absolute;
+}
+.figure-headline {
+  left: 4.2%;
+  top: calc(14.6% + min(13.3vw, 30.2svh));
+  max-width: 12em;
+  font-size: clamp(0.95rem, 1.1vw, 1.25rem);
+  font-weight: 400;
+  line-height: 1.24;
+  text-wrap: balance;
+}
+.figure-note {
+  right: 4.2%;
+  bottom: calc(85.4% + 10px);
+  width: max-content;
+  max-width: 22em;
+  text-wrap: balance;
+  font-size: clamp(0.8rem, 0.95vw, 0.95rem);
+  line-height: 1.2;
+}
+.figure-actions {
+  left: 10.1%;
+  top: 68.6%;
+  display: grid;
+  gap: 18px;
+  justify-items: start;
+}
+/* A ruled link: the line redraws and the arrow leaves and returns */
+.line-button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  min-width: min(21.5vw, 380px);
+  padding: 4px 8px 12px 0;
+  font-size: clamp(1.1rem, 1.7vw, 1.6rem);
+  font-weight: 400;
+  line-height: 1.2;
+  text-decoration: none;
+}
+.line-button::before,
+.line-button::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 1px;
+  background: rgb(253 254 254 / 0.85);
+}
+.line-button::after {
+  height: 2px;
+  background: var(--color-orange);
+  transform: scaleX(0);
+  transform-origin: 100% 50%;
+  transition: transform 520ms var(--ease-out);
+}
+.line-button svg {
+  flex: none;
+  width: 1.15em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  transition:
+    transform 420ms var(--ease-out),
+    color 200ms ease;
+}
+.line-button:active {
+  opacity: 0.75;
+}
+@media (hover: hover) and (pointer: fine) {
+  .line-button:hover::after {
+    transform: none;
+    transform-origin: 0 50%;
+  }
+  .line-button:hover svg {
+    color: var(--color-orange);
+    transform: translate(5px, -5px);
+  }
+}
+.figure-call {
+  padding-block: 8px;
+  font-size: clamp(0.9rem, 1.05vw, 1.05rem);
+  text-underline-offset: 0.35em;
+  text-decoration-color: rgb(253 254 254 / 0.4);
+}
+@media (hover: hover) {
+  .figure-call:hover {
+    text-decoration-color: var(--color-orange);
+  }
+}
+
+/* Frame corners around the one line that says who we are */
+.figure-card {
+  --corner: rgb(253 254 254 / 0.75);
+  right: 13.1%;
+  top: 47.7%;
+  display: grid;
+  place-items: center;
+  width: clamp(168px, 12.2vw, 220px);
+  aspect-ratio: 171 / 148;
+  padding: 12px;
+  background:
+    linear-gradient(var(--corner), var(--corner)) 0 0 / 13px 1px,
+    linear-gradient(var(--corner), var(--corner)) 0 0 / 1px 13px,
+    linear-gradient(var(--corner), var(--corner)) 100% 0 / 13px 1px,
+    linear-gradient(var(--corner), var(--corner)) 100% 0 / 1px 13px,
+    linear-gradient(var(--corner), var(--corner)) 0 100% / 13px 1px,
+    linear-gradient(var(--corner), var(--corner)) 0 100% / 1px 13px,
+    linear-gradient(var(--corner), var(--corner)) 100% 100% / 13px 1px,
+    linear-gradient(var(--corner), var(--corner)) 100% 100% / 1px 13px,
+    rgb(170 190 198 / 0.13);
+  background-repeat: no-repeat;
+  font-family: var(--font-mono);
+  font-size: clamp(0.75rem, 0.88vw, 0.95rem);
+  line-height: 1.32;
+  text-align: center;
+  text-wrap: balance;
+}
+
+/* Through the visor: orange fills the view, then gives way to the next scene */
+.figure-flood {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 45%, #ff8a3d, var(--color-orange) 58%, #e24d00);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .figure-letter > span {
+    animation: letter-power 0.9s var(--ease-out) calc(var(--entrance) - 0.1s + var(--order) * 70ms) backwards;
+  }
+  .figure-stars svg {
+    animation: twinkle 0.9s var(--ease-out) calc(var(--entrance) + var(--delay) * 0.35) backwards;
+  }
+  .figure-aside {
+    animation: settle 0.9s var(--ease-out) calc(var(--entrance) + 0.7s) backwards;
+  }
+}
+@keyframes letter-power {
+  from {
+    opacity: 0;
+    transform: translateY(34%) scaleY(0.4);
+  }
+}
+@keyframes twinkle {
+  from {
+    opacity: 0;
+    transform: rotate(-90deg) scale(0.2);
+  }
+}
+
+/* The menu wears the dark while it is over the figure */
+@media (min-width: 1100px) {
+  /* and lines up with the edges of the name */
+  .nav[data-night="true"] .nav-row {
+    width: 91.6%;
+    padding-inline: 0;
+    max-width: none;
+  }
+}
+.nav[data-night="true"] :is(.nav-logo, .nav-links) {
+  background: none;
+  box-shadow: none;
+}
+.nav[data-night="true"] .nav-links {
+  font-family: var(--font-tech);
+  margin-inline: auto;
+  color: var(--color-white);
+}
+.nav[data-night="true"] .nav-links a {
+  font-weight: 400;
+}
+.nav[data-night="true"] .nav-cta {
+  min-width: 190px;
+  justify-content: flex-start;
+  padding: 0 0 2px;
+  border-radius: 0;
+  background: linear-gradient(var(--color-white), var(--color-white)) 0 88% / 100% 1px no-repeat;
+  color: var(--color-white);
+  font-family: var(--font-tech);
+  font-weight: 400;
+}
+.nav[data-night="true"] .nav-cta::before {
+  display: none;
+}
+.nav[data-night="true"] .nav-cta::after {
+  content: "";
+  width: 11px;
+  height: 11px;
+  margin-left: auto;
+  border: solid currentColor;
+  border-width: 1.4px 1.4px 0 0;
+  background: linear-gradient(to bottom right, transparent calc(50% - 0.8px), currentColor calc(50% - 0.6px) calc(50% + 0.6px), transparent calc(50% + 0.8px));
+  transition: transform 320ms var(--ease-out);
+}
+@media (hover: hover) {
+  .nav[data-night="true"] .nav-cta:hover::after {
+    transform: translate(4px, -4px);
+  }
+}
+.nav[data-night="true"] .nav-logo {
+  padding-inline: 0;
+}
+.nav[data-night="true"] .logo-ink {
+  fill: var(--color-white);
+}
+.nav[data-night="true"] :focus-visible,
+.figure-hero :focus-visible {
+  outline-color: var(--color-white);
+}
+
+@media (max-aspect-ratio: 11/10), (max-width: 760px) {
+  .figure-wordmark {
+    inset-block-start: 11.5%;
+    font-size: 20.5vw;
+  }
+  .figure-headline {
+    top: auto;
+    left: var(--gutter);
+    bottom: calc(max(4svh, 24px) + 168px);
+    max-width: 12em;
+    font-size: clamp(1.5rem, 6.6vw, 2.6rem);
+  }
+  .figure-actions {
+    top: auto;
+    left: var(--gutter);
+    bottom: max(4svh, 24px);
+    gap: 10px;
+  }
+  .figure-note,
+  .figure-card,
+  .figure-stars svg:nth-child(-n + 2) {
+    display: none;
+  }
+  .figure-still {
+    inset: 12% 0 34%;
+  }
+}
+/* Short screens: drop the small text on the right, and the stars the logo and headline would touch */
+@media (max-height: 760px) {
+  .figure-note,
+  .figure-stars svg:is(:nth-child(1), :nth-child(4)) {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .figure-hero {
+    height: auto;
+  }
+  .figure-stage {
+    position: relative;
+  }
+}

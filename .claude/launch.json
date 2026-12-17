@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "rizing-3-dev", "runtimeExecutable": "npm", "runtimeArgs": ["run", "dev", "--", "-p", "3033"], "port": 3033 }
+  ]
+}

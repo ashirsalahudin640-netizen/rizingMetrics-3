@@ -1,0 +1,105 @@
+/* Buttons fill with liquid from below */
+.btn {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 54px;
+  padding: 8px 28px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--color-orange);
+  color: var(--color-ink-deep);
+  font-weight: 640;
+  text-decoration: none;
+  text-align: center;
+  cursor: pointer;
+  transition:
+    transform 160ms var(--ease-out),
+    color 240ms ease;
+}
+.btn::before {
+  content: "";
+  position: absolute;
+  left: -10%;
+  top: 100%;
+  z-index: -1;
+  width: 120%;
+  aspect-ratio: 1;
+  border-radius: 42% 46% 40% 48%;
+  background: var(--color-ink);
+  transition: transform 620ms var(--ease-out);
+}
+.btn:active {
+  transform: scale(0.97);
+}
+.btn:disabled {
+  cursor: progress;
+  background: var(--color-mist);
+  color: var(--color-ink);
+}
+.btn-quiet {
+  background: var(--color-white);
+  color: var(--color-ink);
+  box-shadow: inset 0 0 0 1.5px var(--color-ink);
+}
+.btn-inline {
+  margin-top: 12px;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .btn:not(:disabled):hover {
+    color: var(--color-white);
+  }
+  .btn:not(:disabled):hover::before {
+    transform: translateY(-78%) rotate(50deg);
+  }
+}
+
+/* Links redraw their own underline */
+.link {
+  font-weight: 640;
+  text-decoration: none;
+  padding-block: 4px;
+  background: linear-gradient(var(--color-orange), var(--color-orange)) 0 100% / 100% 2px no-repeat;
+  transition: background-size 420ms var(--ease-out);
+}
+.link:active {
+  opacity: 0.7;
+}
+@media (hover: hover) {
+  .link:hover {
+    background-size: 0% 2px;
+    background-position: 100% 100%;
+  }
+}
+
+/* Line icons draw stroke by stroke */
+.line-icon {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.line-icon path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  opacity: 0;
+  transition:
+    stroke-dashoffset 200ms ease,
+    opacity 120ms ease;
+}
+[data-drawn="true"] .line-icon path {
+  stroke-dashoffset: 0;
+  opacity: 1;
+  transition:
+    stroke-dashoffset 1s var(--ease-in-out) calc(var(--stroke) * 130ms + 120ms),
+    opacity 10ms linear calc(var(--stroke) * 130ms + 120ms);
+}

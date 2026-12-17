@@ -1,0 +1,10 @@
+// Single source for the /pricing FAQ: the visible accordion and the FAQPage JSON-LD
+// both read this, so the markup cannot drift from what visitors see.
+export const faqs = [
+  { q: "How quickly will I appear in AI chatbot results?", a: "Most businesses see initial AI visibility improvements within 6–8 weeks of implementing schema markup, AI answer blocks, and content optimization. Consistent AI citations for target queries typically develop within 3–5 months. Google rankings for local terms often improve within 4–8 weeks of Google Business Profile and on-page optimization." },
+  { q: "Do you guarantee AI visibility results?", a: "We cannot guarantee specific positions in AI answers because AI algorithms are outside any agency's control. We commit to implementing all best-practice AI visibility techniques, providing monthly evidence of improvements, and conducting a free strategic review if measurable progress is not evident after 6 months of full cooperation." },
+  { q: "Are there long-term contracts?", a: "All three plans are monthly rolling - cancel anytime. Annual plans are billed once per year and save roughly 20% versus paying monthly." },
+  { q: "Can I upgrade or downgrade my plan?", a: "Absolutely. Upgrade instantly - the difference is prorated on your next invoice. Downgrade at the start of your next billing cycle. All your campaign data, AI visibility reports, and strategy documents transfer seamlessly between plans." },
+  { q: "What if I operate in multiple locations?", a: "Growth Pro supports multi-location SEO, and Growth Elite adds full local SEO across every location you operate in. Multi-market clients with more complex needs should contact us for a custom proposal." },
+  { q: "What makes Rizing Metrics different from other SEO agencies?", a: "We built these plans specifically for local service businesses - roofers, HVAC, plumbers, remodelers, and other home service pros who compete on local search and reviews. You're not paying for tasks, you're paying for more local leads." },
+];

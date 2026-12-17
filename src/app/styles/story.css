@@ -1,0 +1,171 @@
+/*
+ * Home: how people search. One dark stage, pinned under the hero, in the same
+ * order of layers: a giant word, a chrome object in front of it, then the copy.
+ * Without motion or scripts the chapters simply follow one another.
+ */
+.story {
+  --night: #04141b;
+  --haze: #757b7d;
+  position: relative;
+  color: var(--color-white);
+  background: var(--night);
+  border-radius: 0 0 clamp(28px, 4vw, 56px) clamp(28px, 4vw, 56px);
+  font-family: var(--font-tech);
+}
+.story :focus-visible {
+  outline-color: var(--color-white);
+}
+.story-chapter {
+  position: relative;
+  display: grid;
+  align-content: end;
+  gap: 40px;
+  min-height: 78svh;
+  padding: 14svh 4.2% 8svh;
+}
+.story-word {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 500;
+  line-height: 0.76;
+  color: var(--haze);
+}
+[data-chapter="google"] .story-word {
+  font-size: min(15.6vw, 37svh);
+}
+[data-chapter="maps"] .story-word {
+  font-size: min(21vw, 46svh);
+}
+[data-chapter="ai"] .story-word {
+  font-size: min(27vw, 60svh);
+}
+.story-letter {
+  display: block;
+}
+.story-canvas {
+  display: none;
+}
+.story-copy {
+  display: grid;
+  gap: clamp(12px, 2svh, 20px);
+  justify-items: start;
+  max-width: 25rem;
+}
+.story-title {
+  font-size: clamp(1.7rem, 3vw, 3rem);
+  font-weight: 500;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+.story-copy > p {
+  font-family: var(--font);
+  font-size: clamp(1.02rem, 1.2vw, 1.2rem);
+  line-height: 1.5;
+  color: rgb(253 254 254 / 0.84);
+  text-wrap: pretty;
+}
+.story-copy .line-button {
+  min-width: min(100%, 250px);
+  margin-top: 6px;
+  font-size: clamp(1rem, 1.25vw, 1.2rem);
+}
+[data-chapter="maps"] .story-copy {
+  justify-self: end;
+}
+[data-chapter="together"] .story-copy {
+  justify-self: center;
+  justify-items: center;
+  max-width: none;
+  text-align: center;
+}
+[data-chapter="together"] .story-title {
+  font-size: clamp(1.9rem, 4.4vw, 4.4rem);
+}
+
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  /* Already in place behind the hero when the hero's orange glass dissolves */
+  .figure-hero {
+    z-index: 1;
+    pointer-events: none;
+  }
+  .figure-hero > * {
+    pointer-events: auto;
+  }
+  .figure-hero + .story {
+    margin-top: -135vh;
+  }
+  .story {
+    height: 650vh;
+  }
+  .story-stage {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    height: 100svh;
+    min-height: 540px;
+    overflow: clip;
+    background:
+      radial-gradient(66% 34% at 50% 104%, rgb(190 62 4 / 0.42), transparent 78%),
+      radial-gradient(38% 46% at 50% 44%, rgb(3 74 98 / 0.62), transparent 76%);
+  }
+  .story-chapter {
+    position: absolute;
+    inset: 0;
+    display: block;
+    min-height: 0;
+    padding: 0;
+    pointer-events: none;
+  }
+  .story-word {
+    position: absolute;
+    inset: 13% 4.2% auto;
+  }
+  .story-canvas {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 500ms ease;
+  }
+  [data-scene="ready"] .story-canvas {
+    opacity: 1;
+  }
+  .story-copy {
+    position: absolute;
+    z-index: 1;
+    left: 4.2%;
+    bottom: 8svh;
+  }
+  [data-chapter="maps"] .story-copy {
+    left: auto;
+    right: 4.2%;
+  }
+  [data-chapter="together"] .story-copy {
+    inset: 15svh 4.2% auto;
+  }
+}
+
+@media (max-aspect-ratio: 11/10), (max-width: 760px) {
+  [data-chapter="google"] .story-word {
+    font-size: 15.6vw;
+  }
+  [data-chapter="maps"] .story-word {
+    font-size: 23vw;
+  }
+  [data-chapter="ai"] .story-word {
+    font-size: 40vw;
+  }
+  .story-chapter:nth-child(-n + 3) .story-copy {
+    left: var(--gutter);
+    right: var(--gutter);
+    bottom: max(5svh, 28px);
+    justify-self: start;
+    max-width: 30rem;
+  }
+  [data-chapter="together"] .story-copy {
+    top: 21svh;
+  }
+}

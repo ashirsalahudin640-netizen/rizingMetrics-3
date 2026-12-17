@@ -1,0 +1,567 @@
+/*
+ * Services: nine photo cards in one deck. Every card is as large as an open one and
+ * lies over the edge of the card before it. Opening a card slides those after it
+ * aside, so only transforms move.
+ */
+.services.surface {
+  padding-block: clamp(64px, 7vw, 108px);
+}
+.services-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px 40px;
+  margin-bottom: clamp(24px, 3.4vw, 48px);
+}
+.deck {
+  --ink-photo: #0b5468;
+  --move: 760ms cubic-bezier(0.22, 1, 0.36, 1);
+  position: relative;
+  height: clamp(420px, 66svh, 640px);
+  overflow: clip;
+  border-radius: var(--radius);
+  background: var(--color-ink-deep);
+  container-type: size;
+}
+.deck-card {
+  /* What shows of a closed card, and the size of the open one */
+  --tab: calc((100cqw - var(--open)) / 8);
+  --open: 46cqw;
+  --at: calc(var(--i) * var(--tab));
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  /* A little wider, to run on under the rounded corner of the next card */
+  width: calc(var(--open) + var(--radius));
+  overflow: clip;
+  border-radius: var(--radius) 0 0 var(--radius);
+  background: var(--color-ink-deep);
+  color: var(--color-white);
+  transform: translateX(var(--at));
+  transition: transform var(--move);
+}
+.deck-card:last-child {
+  width: var(--open);
+}
+.deck-card[data-aside="true"] {
+  transform: translateX(calc(var(--at) + var(--open) - var(--tab)));
+}
+.deck-card + .deck-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-left: 1px solid rgb(253 254 254 / 0.22);
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+/* Each card and photo is painted once and then only moved */
+.deck-card,
+.deck-photo {
+  will-change: transform;
+}
+/* Closed, the photo is slid over so the face looks out of the narrow gap */
+.deck-photo {
+  position: absolute;
+  inset: 0;
+  isolation: isolate;
+  transform: translateX(calc(var(--tab) / 2 - var(--face-x) * var(--open))) scale(1.02);
+  transition: transform var(--move);
+}
+.deck-photo img {
+  object-fit: cover;
+  object-position: var(--frame) 40%;
+}
+/* Ink over grey photos while closed, full colour when open */
+.deck-photo::before,
+.deck-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  transition: opacity 520ms ease;
+}
+.deck-photo::before {
+  background: var(--ink-photo);
+  mix-blend-mode: color;
+}
+.deck-photo::after {
+  background:
+    radial-gradient(34% 34% at 8% 8%, rgb(1 31 40 / 0.6), transparent),
+    radial-gradient(120% 90% at 0% 100%, rgb(1 31 40 / 0.72), transparent 70%),
+    linear-gradient(transparent 30%, rgb(1 31 40 / 0.82) 88%);
+}
+[data-open="false"] > .deck-photo::after {
+  background: linear-gradient(rgb(1 31 40 / 0.12), rgb(1 31 40 / 0.34) 50%, rgb(1 31 40 / 0.94));
+}
+[data-open="true"] > .deck-photo {
+  transform: none;
+}
+[data-open="true"] > .deck-photo::before {
+  opacity: 0;
+}
+
+/* The name of a closed card runs up its side */
+.deck-tab {
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  z-index: 2;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: var(--tab);
+  padding: 28px 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+.deck-tab span {
+  writing-mode: vertical-rl;
+  rotate: 180deg;
+  white-space: nowrap;
+  font-weight: 640;
+  font-stretch: 108%;
+  font-size: clamp(1.1rem, 1.55vw, 1.5rem);
+  letter-spacing: -0.015em;
+  transition: opacity 260ms ease 200ms;
+}
+[data-open="true"] > .deck-tab {
+  pointer-events: none;
+}
+[data-open="true"] > .deck-tab span {
+  opacity: 0;
+  transition-delay: 0ms;
+}
+.deck-tab:focus-visible {
+  outline: 3px solid var(--color-white);
+  outline-offset: -10px;
+  border-radius: var(--radius);
+}
+
+.deck-body {
+  position: absolute;
+  inset: 0 auto 0 0;
+  z-index: 2;
+  display: grid;
+  grid-template-rows: 1fr;
+  gap: 12px;
+  justify-items: start;
+  width: var(--open);
+  padding: clamp(28px, 3vw, 48px);
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    opacity 160ms ease,
+    visibility 0s 160ms;
+}
+.deck-body > * {
+  transform: translateY(18px);
+  transition: transform 160ms ease;
+}
+[data-open="true"] > .deck-body {
+  visibility: visible;
+  opacity: 1;
+  transition: opacity 420ms ease 240ms;
+}
+[data-open="true"] > .deck-body > * {
+  transform: none;
+  transition: transform 700ms var(--ease-out) 240ms;
+}
+.deck-body h3 {
+  font-size: clamp(2rem, 3.6vw, 3.7rem);
+  font-weight: 740;
+  font-stretch: 112%;
+  letter-spacing: -0.035em;
+  line-height: 1;
+}
+.deck-body p {
+  max-width: 34ch;
+  font-size: var(--size-lead);
+  line-height: 1.4;
+}
+.deck-body .line-icon {
+  width: 52px;
+  height: 52px;
+  color: var(--color-white);
+}
+.deck-body .line-button {
+  min-width: min(100%, 280px);
+  margin-top: 8px;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+/* The whole open card follows its link */
+.deck-body .line-button > span::after {
+  content: "";
+  position: absolute;
+  inset: -100cqh -100cqw;
+}
+.deck-body .line-button:focus-visible {
+  outline-color: var(--color-white);
+}
+
+/* The double line of the glasses, lit around the open card */
+.deck-glow {
+  position: absolute;
+  inset: 12px auto 12px 12px;
+  z-index: 2;
+  width: calc(var(--open) - 24px);
+  border: 2px solid #fff1e6;
+  border-radius: calc(var(--radius) - 10px);
+  outline: 2px solid var(--color-orange);
+  outline-offset: 3px;
+  box-shadow:
+    0 0 18px rgb(253 94 2 / 0.75),
+    inset 0 0 18px rgb(253 94 2 / 0.4);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 180ms ease;
+}
+[data-open="true"] > .deck-glow {
+  opacity: 1;
+  transition: opacity 360ms ease 420ms;
+}
+
+@media (scripting: none) {
+  .deck {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+    height: auto;
+    container-type: inline-size;
+  }
+  .deck-card:nth-child(n) {
+    position: relative;
+    width: auto;
+    height: 420px;
+    transform: none;
+  }
+  .deck-card > .deck-photo {
+    transform: none;
+  }
+  .deck-card > .deck-tab {
+    display: none;
+  }
+  .deck-card > .deck-body {
+    width: auto;
+    visibility: visible;
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .deck-card {
+    transition:
+      transform var(--move),
+      translate 900ms var(--ease-out) calc(var(--i) * 55ms);
+  }
+  .deck[data-waiting] .deck-card {
+    translate: 100cqw 0;
+  }
+}
+
+@media (max-width: 960px) {
+  .deck {
+    height: calc(8 * 56px + clamp(340px, 46svh, 460px));
+  }
+  .deck-card {
+    --tab: 56px;
+    --open: calc(100cqh - 8 * 56px);
+    inset: 0 0 auto;
+    width: auto;
+    height: calc(var(--open) + var(--radius));
+    border-radius: 22px 22px 0 0;
+    transform: translateY(var(--at));
+  }
+  .deck-card:last-child {
+    width: auto;
+    height: var(--open);
+  }
+  .deck-card[data-aside="true"] {
+    transform: translateY(calc(var(--at) + var(--open) - var(--tab)));
+  }
+  .deck-card + .deck-card::before {
+    border-left: 0;
+    border-top: 1px solid rgb(253 254 254 / 0.22);
+  }
+  .deck-photo {
+    transform: translateY(calc(var(--tab) / 2 - var(--face-y) * var(--open))) scale(1.02);
+  }
+  [data-open="false"] > .deck-photo::after {
+    background: linear-gradient(90deg, rgb(1 31 40 / 0.92) 20%, rgb(1 31 40 / 0.5));
+  }
+  .deck-tab {
+    inset: 0 0 auto;
+    align-items: center;
+    justify-content: space-between;
+    width: auto;
+    height: var(--tab);
+    padding: 0 22px;
+  }
+  .deck-tab span {
+    writing-mode: horizontal-tb;
+    rotate: none;
+    font-size: 1.2rem;
+  }
+  /* A plus sign says it opens */
+  .deck-tab::after {
+    content: "";
+    width: 14px;
+    height: 14px;
+    background:
+      linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat,
+      linear-gradient(currentColor, currentColor) center / 2px 100% no-repeat;
+    transition: opacity 200ms ease;
+  }
+  [data-open="true"] > .deck-tab::after {
+    opacity: 0;
+  }
+  .deck-body {
+    inset: 0 0 auto;
+    width: auto;
+    height: var(--open);
+    padding: 32px 30px;
+  }
+  .deck-body .line-icon {
+    width: 42px;
+    height: 42px;
+  }
+  .deck-glow {
+    inset: 12px 12px auto;
+    width: auto;
+    height: calc(var(--open) - 24px);
+    border-radius: 14px;
+  }
+  .deck[data-waiting] .deck-card {
+    translate: 0 60px;
+    opacity: 0;
+  }
+}
+
+/* Process: the track slides sideways while one line draws across it */
+.process {
+  content-visibility: auto;
+  --panel: clamp(34vw, 92vh, 58vw);
+  height: calc(100vh + (var(--panels) * var(--panel) - 100vw) * 1.6);
+  margin-top: var(--section);
+}
+.process-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  display: flex;
+  flex-direction: column;
+  padding-top: 108px;
+  overflow: clip;
+}
+.process-track {
+  position: relative;
+  flex: 1;
+  width: calc(var(--panels) * var(--panel));
+  margin-top: clamp(20px, 4vh, 44px);
+  will-change: transform;
+}
+.process-track ol {
+  display: grid;
+  grid-template-columns: repeat(var(--panels), var(--panel));
+}
+.process-step {
+  padding-left: max(var(--gutter), calc((100vw - var(--page)) / 2));
+  padding-right: 24px;
+}
+.process-step + .process-step {
+  padding-left: 24px;
+}
+.process-step p {
+  max-width: 38ch;
+  margin-top: 10px;
+  font-size: var(--size-lead);
+  line-height: 1.42;
+}
+.process-title {
+  font-size: clamp(2.2rem, 4.4vw, 4.4rem);
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+  --stretch: 1.15;
+}
+.process-line {
+  position: absolute;
+  left: 0;
+  bottom: 3vh;
+  width: 100%;
+  overflow: visible;
+}
+.process-stroke {
+  fill: none;
+  stroke: var(--color-orange);
+  stroke-width: 11;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+}
+.process-tip {
+  fill: var(--color-ink);
+}
+.process-halo {
+  fill: var(--color-ink);
+  opacity: 0.16;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .process-title {
+    --stretch: 0.1;
+    transition: --stretch 700ms var(--ease-out);
+  }
+  .process-step p {
+    opacity: 0;
+    transform: translateY(16px);
+    transition:
+      opacity 500ms ease,
+      transform 700ms var(--ease-out);
+  }
+  .process-step[data-active="true"] .process-title {
+    --stretch: 1.15;
+  }
+  .process-step[data-active="true"] p {
+    opacity: 1;
+    transform: none;
+  }
+  .process-halo {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: halo 1.8s ease-in-out infinite alternate;
+  }
+}
+@keyframes halo {
+  to {
+    transform: scale(1.7);
+    opacity: 0.06;
+  }
+}
+@media (max-width: 960px) {
+  .process {
+    --panel: 92vw;
+  }
+  .process-line {
+    bottom: 20vh;
+  }
+  .process-stroke {
+    stroke-width: 17;
+  }
+  .process-tip circle {
+    r: 22;
+  }
+  .process-tip .process-halo {
+    r: 46;
+  }
+}
+
+/* Self check: five vessels of liquid */
+.check {
+  padding-block: var(--section);
+}
+.check-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(40px, 6vw, 96px);
+  align-items: center;
+}
+.check-copy {
+  display: grid;
+  gap: 24px;
+  justify-items: start;
+}
+.check-copy .small {
+  margin-top: -8px;
+}
+.check-result {
+  min-height: 2.6em;
+  display: flex;
+  align-items: center;
+}
+.check-bars {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(8px, 1.2vw, 18px);
+}
+.check-col {
+  display: grid;
+  gap: 12px;
+  text-align: center;
+}
+.check-track {
+  position: relative;
+  height: clamp(320px, 60vh, 580px);
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--color-white);
+  box-shadow: inset 0 0 0 2px var(--color-line);
+  cursor: ns-resize;
+  touch-action: none;
+}
+.check-track:focus-visible {
+  border-radius: 999px;
+}
+.check-fill {
+  position: absolute;
+  inset: 0;
+  color: var(--color-ink);
+  background: currentColor;
+  transition: color 320ms ease;
+}
+.check-track[data-low="true"] .check-fill {
+  color: var(--color-orange);
+}
+.check-wave {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% - 1px);
+  width: 400%;
+  height: 18px;
+  fill: currentColor;
+  animation: wave 5s linear infinite paused;
+}
+.check-track:active .check-wave {
+  animation-duration: 1.6s;
+}
+.check-col:nth-child(even) .check-wave {
+  animation-duration: 6.5s;
+  animation-direction: reverse;
+}
+.check[data-live="true"] .check-wave {
+  animation-play-state: running;
+}
+@keyframes wave {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.check-grip {
+  position: absolute;
+  left: 50%;
+  top: 18px;
+  width: 32%;
+  height: 5px;
+  border-radius: 3px;
+  background: var(--color-white);
+  transform: translateX(-50%);
+}
+.check-label {
+  font-weight: 600;
+  font-size: 1rem;
+}
+@media (max-width: 960px) {
+  .check-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 700px) {
+  .check-label {
+    font-size: 0.8125rem;
+  }
+  .check-track {
+    height: 42vh;
+  }
+}

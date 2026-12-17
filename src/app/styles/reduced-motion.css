@@ -1,0 +1,41 @@
+/* Nothing moves on its own and nothing is pinned sideways. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 1ms !important;
+    transition-delay: 0ms !important;
+  }
+  .intro,
+  .transition {
+    display: none;
+  }
+  .process {
+    height: auto;
+    content-visibility: visible;
+    padding-block: var(--section);
+    margin-top: 0;
+  }
+  .process-stage {
+    position: static;
+    height: auto;
+    display: block;
+    padding-top: 0;
+  }
+  .process-track {
+    width: auto;
+    padding-inline: var(--gutter);
+  }
+  .process-track ol {
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 32px;
+  }
+  .process-step:nth-child(n) {
+    padding: 0;
+  }
+  .process-line {
+    position: static;
+    margin-top: 40px;
+  }
+}

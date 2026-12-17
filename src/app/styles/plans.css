@@ -1,0 +1,229 @@
+.plans-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 28px;
+}
+.plans-title {
+  display: grid;
+  gap: 20px;
+  justify-items: start;
+  max-width: 60ch;
+}
+.plans-title .title-lg {
+  max-width: 9em;
+}
+
+.toggle {
+  display: flex;
+  padding: 5px;
+  background: var(--color-mist);
+  border-radius: 999px;
+}
+.toggle button {
+  position: relative;
+  min-height: 48px;
+  padding-inline: 22px;
+  border: 0;
+  background: none;
+  border-radius: 999px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    transform 160ms var(--ease-out),
+    color 160ms ease;
+}
+.toggle button:active {
+  transform: scale(0.97);
+}
+.toggle button[aria-pressed="true"] {
+  color: var(--color-white);
+}
+.toggle-text {
+  position: relative;
+}
+.toggle-thumb {
+  position: absolute;
+  inset: 0;
+  background: var(--color-ink);
+  border-radius: 999px;
+}
+
+/* The three plans step upward, like the bars in the logo */
+.plans-bars {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(12px, 1.4vw, 20px);
+  margin-top: 48px;
+}
+.plan-slot {
+  display: grid;
+}
+.plan-slot:nth-child(1) {
+  margin-top: 72px;
+}
+.plan-slot:nth-child(2) {
+  margin-top: 36px;
+}
+.plan {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: 18px;
+  padding: clamp(24px, 2.6vw, 40px);
+  border-radius: var(--radius);
+  transform-origin: 50% 100%;
+}
+.plan-light {
+  background: var(--color-mist);
+}
+.plan-orange {
+  background: var(--color-orange);
+  color: var(--color-ink-deep);
+}
+.plan-ink {
+  background: var(--color-ink);
+  color: var(--color-white);
+}
+.plan ul {
+  display: grid;
+  gap: 12px;
+  margin-bottom: auto;
+  padding-bottom: 12px;
+}
+.plan li {
+  position: relative;
+  padding-left: 30px;
+}
+.plan li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.42em;
+  width: 14px;
+  height: 7px;
+  border: solid currentColor;
+  border-width: 0 0 2.5px 2.5px;
+  transform: rotate(-45deg);
+}
+.plan-price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  min-height: 5rem;
+}
+.counter,
+.plan-talk {
+  font-weight: 780;
+  font-stretch: 112%;
+  font-size: clamp(2.8rem, 4.7vw, 4.8rem);
+  letter-spacing: -0.05em;
+  line-height: 1;
+}
+.plan-talk {
+  font-size: clamp(2rem, 3.1vw, 3.1rem);
+}
+.counter-row {
+  display: inline-flex;
+  letter-spacing: 0;
+}
+.counter-slot {
+  display: inline-block;
+  height: 1em;
+  margin-inline: -0.025em;
+  overflow-y: clip;
+}
+.counter-reel {
+  display: grid;
+}
+.counter-reel span {
+  height: 1em;
+  text-align: center;
+}
+.plan-save {
+  font-weight: 600;
+  min-height: 3.1em;
+}
+.btn-plan {
+  width: 100%;
+  background: var(--color-white);
+  color: var(--color-ink);
+}
+.plan-orange .btn-plan {
+  background: var(--color-ink-deep);
+  color: var(--color-white);
+}
+.plan-orange .btn-plan::before {
+  background: var(--color-white);
+}
+.plan-ink .btn-plan::before {
+  background: var(--color-orange);
+}
+@media (hover: hover) and (pointer: fine) {
+  .plan-orange .btn-plan:hover,
+  .plan-ink .btn-plan:hover {
+    color: var(--color-ink-deep);
+  }
+}
+
+.plans-page {
+  background: var(--color-white);
+  border-radius: clamp(28px, 4vw, 56px);
+  padding-bottom: var(--section);
+}
+.plans-page .plans {
+  padding-bottom: 20px;
+}
+.plans-more {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px 48px;
+  padding: clamp(24px, 3vw, 44px);
+  background: var(--color-paper);
+  border-radius: var(--radius);
+}
+
+.pay {
+  padding-block: var(--section);
+}
+.pay .wrap {
+  display: grid;
+  gap: 36px;
+}
+.pay ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.pay li {
+  padding: 16px 26px;
+  background: var(--color-white);
+  border-radius: 999px;
+  font-weight: 700;
+  font-stretch: 110%;
+  font-size: clamp(1.05rem, 1.5vw, 1.4rem);
+  letter-spacing: -0.02em;
+}
+
+@media (max-width: 960px) {
+  .plans-bars {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .plan-slot:nth-child(n) {
+    margin-top: 0;
+  }
+}
+@media (max-width: 700px) {
+  .toggle {
+    width: 100%;
+  }
+  .toggle button {
+    flex: 1;
+    padding-inline: 8px;
+  }
+}
